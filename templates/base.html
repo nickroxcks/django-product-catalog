@@ -9,6 +9,10 @@
     body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 1rem; line-height: 1.4; }
     table { border-collapse: collapse; width: 100%; }
     th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+    /* Lay checkbox/radio lists out in a row instead of one per line. */
+    .filters fieldset > div > div, .filters p > div > div { display: inline-block; margin-right: 1rem; }
+    .errorlist { color: #b00020; }
+    .pagination { display: flex; gap: 1rem; margin-top: 1rem; }
   </style>
 </head>
 <body>

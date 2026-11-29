@@ -16,7 +16,13 @@ class ProductFilterForm(forms.Form):
     Search, category and tags are optional: leaving them empty means "show everything".
     """
 
-    q = forms.CharField(label="Search", required=False, max_length=200)
+    q = forms.CharField(
+        label="Search name or description",
+        required=False,
+        max_length=200,
+        help_text="Every word must appear in the product's name or description.",
+        widget=forms.TextInput(attrs={"placeholder": "e.g. copper pipe", "size": 40}),
+    )
     # ModelMultipleChoiceField renders one checkbox per row of `queryset` (label = str(obj),
     # value = pk) and, on submit, rejects ids that don't exist. cleaned_data holds model objects.
     category = forms.ModelMultipleChoiceField(

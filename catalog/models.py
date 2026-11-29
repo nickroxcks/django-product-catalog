@@ -87,7 +87,7 @@ class ProductQuerySet(models.QuerySet):
     def with_tags(self, tag_ids, mode="any"):
         """Filter by tag primary keys. 'any': at least one of the tags; 'all': every one of them.
 
-        Empty or None `tag_ids` means no filter. Raises ValueError if tags are given with a mode
+        Empty or No `tag_ids` means no filter applied. Raises ValueError if tags are given with a mode
         other than 'any' or 'all'.
 
         Tags live in the many-to-many join table, one row per (product, tag) pair:
@@ -136,8 +136,8 @@ class ProductQuerySet(models.QuerySet):
 
 
 class Product(models.Model):
-    # Two products can share a name (e.g. the same item in two sizes), so no unique here;
-    # sku is the unique business identifier.
+    # Two products can share a name (e.g. the same item in two sizes), so no unique here.
+    # sku is the unique identifier.
     name = models.CharField(max_length=200)
     sku = models.CharField(max_length=100, unique=True)
     description = models.TextField()

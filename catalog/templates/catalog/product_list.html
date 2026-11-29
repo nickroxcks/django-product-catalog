@@ -8,6 +8,8 @@
 
   <p>
     {{ form.q.label_tag }} {{ form.q }}
+    {# The id matches the aria-describedby Django adds to the input, so screen readers read it. #}
+    <br><small id="{{ form.q.auto_id }}_helptext">{{ form.q.help_text }}</small>
     {{ form.q.errors }}
   </p>
 

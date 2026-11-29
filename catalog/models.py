@@ -87,8 +87,8 @@ class ProductQuerySet(models.QuerySet):
     def with_tags(self, tag_ids, mode="any"):
         """Filter by tag primary keys. 'any': at least one of the tags; 'all': every one of them.
 
-        Empty or No `tag_ids` means no filter applied. Raises ValueError if tags are given with a mode
-        other than 'any' or 'all'.
+        Empty or None `tag_ids` means no filter applied. Raises ValueError if tags are given
+        with a mode other than 'any' or 'all'.
 
         Tags live in the many-to-many join table, one row per (product, tag) pair:
 
